@@ -1,0 +1,60 @@
+Conda commands
+==============
+https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html
+https://www.geeksforgeeks.org/set-up-virtual-environment-for-python-using-anaconda/
+
+1. Open the 'Anaconda Prompt'
+2. Check if conda is installed in your path.
+	> conda -V	
+	conda 24.11.3
+3. Update the conda environment
+	> conda update conda
+4. To verify available Python versions
+	> conda search "^python$"
+5. Set up the virtual environment
+	> conda create -n <envname> python=<version> anaconda
+	> conda create -n deeplearning python=3.12.9 anaconda
+6. list out the available virtual environments
+	> conda env list
+7. Activate specific virtual environment
+	> conda activate deeplearning
+8. Deactivate specific virtual environment
+	> conda deactivate
+9. To verify the packages installed in a specific environment
+	> conda list
+	> conda list -n <envname>
+10. Install tensorflow
+	> pip install tensorflow
+
+11. To create an environment with a specific version of a package
+	> conda create -n myenv scipy=0.17.3
+
+	> conda create -n myenv python
+	> conda install -n myenv scipy=0.17.3
+
+12. To create an environment with a specific version of Python and multiple packages
+	> conda create -n myenv python=3.9 scipy=0.17.3 astroid babel
+
+
+13. Create a virtual environment using 'environment.yml' file
+	> conda env create -f environment.yml
+
+	environment.yml
+	---------------
+	name: stats
+	dependencies:
+  		- numpy
+  		- pandas
+
+	name: stats2
+	channels:
+  		- javascript
+	dependencies:
+  		- python=3.9
+ 		- bokeh=2.4.2
+  		- conda-forge::numpy=1.21.*
+  		- nodejs=16.13.*
+  		- flask
+  		- pip
+  		- pip:
+    			- Flask-Testing

@@ -1,0 +1,77 @@
+Git Repository
+==============
+
+1. Github account creation and signup 
+2. Login into github account
+	JudeJoseph10 / dev123#$
+3. Click on 'New' for creating new repository
+
+
+To clone the git repository
+---------------------------
+1. Open the existing git repository
+2. Click on 'Code' and copy the HTTPS url
+3. Open the 'Workspace' folder in local windows
+4. Open the 'git bash' application
+5. clone the git project
+	$ git clone <giturl>
+6. Open the respective project folder
+	$ pwd
+	$ cd <gitproject>
+7. Verify the git status (if any unstaged files?)
+	$ git status
+8. Add the files to staging area
+	$ git add .
+9. Commit the files into git local repository
+	$ git commit -m "comment"
+10. Push the files into git remote repository as permanent change
+	$ git push
+	$ git status (Confirm, there is no unstaging files)
+
+
+https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github#importing-a-git-repository-with-the-command-line
+
+I. Initializing a Git Repository
+--------------------------------
+1. Open the project folder	(Ex: Python_Flask)
+2. Open the git bash
+	$ pwd
+3. Initialize the local directory as a Git Repository
+	$ git init -b main
+4. Create a file in this folder (Ex: readme.txt)
+	$ dir
+5. Add the file into local repository
+	$ git add .
+	$ git status
+6. Commit the file into local repository
+	$ git commit -m "readme.txt"
+	$ git status
+
+II. Adding a local repository to Github using Git
+-------------------------------------------------
+7. Create a repository in github
+	Ex: Python_Flask
+8. Copy the git url 	(Https)
+9. Open the git bash
+10. Change the current working directory as project directory (Ex: Python_Flask)
+11. Set the remote url	
+	$ git remote add origin <remote_git_url>
+	$ git remote add origin https://github.com/JudeJoseph10/Python_Flask.git
+12. To verify that you set the remote URL correctly
+	$ git remote -v
+13. To push the changes in your local repository to Github
+	$ git push origin main
+14. Switch to 'github' portal
+	main had recent pushes 2 seconds ago
+	Click on 'Compare & pull request'
+
+III. Consective changes
+-----------------------
+15. Create new files / update existing files
+16. Add to local repository
+	$ git add .
+17. Commit to local repository
+	$ git commit -m "updated"
+18. Push to remote repository ['main' branch] - 'master' branch is the default one
+	$ git push origin main
+	
