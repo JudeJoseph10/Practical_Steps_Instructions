@@ -25,3 +25,32 @@ GitHub
 Immediately revoke or disable the leaked key at the provider (e.g., AWS, Stripe, Google Cloud).
 Generate a new key and store it in environment variables or a dedicated secret manager. 
 
+To remove committed file from local repository
+----------------------------------------------
+1. Remove the File and Delete it Physically 
+Use this if you want the file gone from both the repository and your local folders. 
+
+Command: git rm path/to/file
+Next Step: Commit the change to finalize the removal.
+git commit -m "Remove unwanted file" 
+
+2. Remove the File from Git but Keep it Locally 
+Use this if you accidentally committed a file (like a config file or API key) and want to keep it on your disk but stop Git from tracking it. 
+
+Command: git rm --cached path/to/file
+Next Step: Add the file to your .gitignore so it doesn't get staged again, then commit.
+git commit -m "Stop tracking file but keep it locally"
+
+3. Remove a File from the Most Recent Commit 
+If you just made a commit and realized you shouldn't have included a specific file, you can "undo" that part of the commit. 
+
+Unstage the file: git reset HEAD^ path/to/file
+Amend the commit: git commit --amend --no-edit
+This replaces your last commit with a new one that excludes the file.
+
+4. Remove a File from Project History (Sensitive Data) 
+If you committed a file containing passwords or secrets in the past, simply deleting it won't work because it remains in the history. You must rewrite the history. 
+
+Recommended Tool: Use git-filter-repo (the modern replacement for git filter-branch).
+Command: git filter-repo --path path/to/file --invert-paths
+Caution: This permanently changes your repository's history and requires a "force push" if you have already pushed to a remote server like GitHub.
