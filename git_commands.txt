@@ -126,7 +126,47 @@ Solution: Force the upstream connection
 
 git push -u origin your-branch-name
 
+undo staged files
+-----------------
+Option 1: File is in the most recent (last) commit 
+If you just committed the file and haven't pushed successfully yet, you can "undo" that commit and remove the file. 
 
+Unstage the file from the last commit:
+git rm --cached <file_path>
+Amend the commit to save your changes without the large file:
+git commit --amend -C HEAD
+Push again:
+git push origin <branch_name> 
+
+
+Option 2: File is in several unpushed commits 
+If you made several commits after adding the large file, you need to "squash" or reset them. 
+
+Reset to the last successful push:
+git reset --soft origin/<branch_name>
+This keeps your changes but turns all commits after the last push into "staged" files.
+Unstage the large file:
+git reset HEAD <file_path>
+Commit the remaining changes:
+git commit -m "Your new commit message"
+Push:
+git push
+
+
+Option 3: Deep cleaning (File is buried in history) 
+If the file exists across many commits and you need to purge it entirely, use a history-rewriting tool. 
+
+Using git filter-repo (Recommended):
+Install git-filter-repo.
+Run: git filter-repo --path <file_path> --invert-paths.
+Force push to update the remote (Warning: This rewrites history for everyone):
+git push origin <branch_name> --force.
+Using BFG Repo-Cleaner:
+java -jar bfg.jar --strip-blobs-bigger-than 100M . 
+
+Prevention
+Add the file to .gitignore: To prevent it from being tracked again, add the file or folder name to your .gitignore file.
+Use Git LFS: For large files that must be in the repo, install Git Large File Storage (LFS) to handle them properly. 
 
 
 	
