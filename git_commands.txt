@@ -74,4 +74,59 @@ III. Consective changes
 	$ git commit -m "updated"
 18. Push to remote repository ['main' branch] - 'master' branch is the default one
 	$ git push origin main
+
+To remove a folder from your local Git repository after using the git add command
+---------------------------------------------------------------------------------
+For Git 2.23 and later (Recommended): Use Git Restore to remove the folder from the index while keeping local changes.
+git restore --staged <folder_name>
+
+Alternative (Older Git Versions): Use Git Reset to clear the folder from the staging area.
+git reset HEAD <folder_name>
+
+If you want Git to stop tracking a folder entirely (even if it was previously committed)
+----------------------------------------------------------------------------------------
+use the --cached flag. This is useful for folders you want to add to .gitignore. 
+git rm -r --cached <folder_name>
+
+-r: Recursively removes all files within the folder.
+--cached: Ensures the folder is only removed from the Git index and remains on your hard drive.
+
+3. Permanently Delete the Folder (Remove from Git and Disk) 
+-----------------------------------------------------------
+If you want to delete the folder from both your repository and your local file system
+git rm -r <folder_name>
+
+Git timeout exception while pushing the large amount of code files
+------------------------------------------------------------------
+1. Increase Git's Buffer Size (Most Common Fix) 
+The most frequent cause is trying to push a commit that exceeds Git's default HTTP buffer size (often 1MB). 
+Solution: Increase the http.postBuffer to 500MB or higher:
+
+git config --global http.postBuffer 524288000
+
+2. Switch to SSH Protocol 
+If you are currently using HTTPS, network timeouts or proxy restrictions often cause these drops. 
+Solution: Use GitHub’s SSH setup guide to create an SSH key and switch your remote URL:
+
+git remote set-url origin git@github.com:USERNAME/REPOSITORY.git
+
+3. Clean and Optimize Local Repository 
+A corrupted local packfile or too many loose objects can cause the compression step to fail. 
+Solution: Run the Git garbage collector to clean up the local repository:
+
+git gc --prune=now --aggressive
+
+If your repository contains binary files or large assets, you may be exceeding individual file size limits. 
+Solution: Use Git Large File Storage (LFS) to manage files over 100MB instead of pushing them directly to the Git history.
+
+5. Handle "Everything up-to-date"
+If you see "Everything up-to-date" but your changes aren't on the server, your local branch might not be correctly linked to the remote branch. 
+
+Solution: Force the upstream connection
+
+git push -u origin your-branch-name
+
+
+
+
 	
