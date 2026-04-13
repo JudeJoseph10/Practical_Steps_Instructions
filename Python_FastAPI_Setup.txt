@@ -20,3 +20,32 @@ Deactivate
 >pip install fastapi uvicorn
 >pip install sqlalchemy
 
+3. PostgreSQL Setup
+===================
+
+Start the postgres service (services.msc)
+open 'pgAdmin
+  userName: postgres
+  password: psqladmin
+
+Sample Database:telusko
+
+4. Start Fast API
+=================
+  >uvicorn main:app --reload
+
+5. Verify API (Browser / Postman)
+=================================
+http://localhost:8000/products
+
+6. Run React Frontend App
+=========================
+>npm install  (node_modules)
+
+7. Verify React Application
+===========================
+http://localhost:3000
+
+Angular Application
+===================
+http://localhost:4200
