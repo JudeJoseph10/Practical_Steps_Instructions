@@ -1,3 +1,27 @@
 Push Cannot contain secrets
 ---------------------------
 To resolve the "Push cannot contain secrets" error, which occurs when a platform like GitHub or GitLab detects sensitive data (e.g., API keys, passwords) in your commits, follow these steps:
+
+1. Remove the Secret from Your Commit History 
+---------------------------------------------
+Simply deleting the secret in a new commit is insufficient because it remains in the hidden Git history. 
+
+If it's the most recent commit:
+Undo the commit while keeping your changes: git reset HEAD~1.
+Remove the secret from the affected file.
+Add the file to .gitignore if it should never be tracked (e.g., .env).
+Re-commit and push: git add . then git commit -m "Sanitized commit".
+
+If it's in older commits:
+Use git-filter-repo (recommended) or git filter-branch to purge the secret from all history.
+Alternatively, use an interactive rebase (git rebase -i HEAD~n) to edit specific older commits.
+Warning: After rewriting history, you must use git push --force to update the remote repository.
+
+2. Revoke and Rotate the Secret 
+-------------------------------
+Even if you remove it from Git, consider the secret compromised. 
+GitHub
+GitHub
+Immediately revoke or disable the leaked key at the provider (e.g., AWS, Stripe, Google Cloud).
+Generate a new key and store it in environment variables or a dedicated secret manager. 
+
