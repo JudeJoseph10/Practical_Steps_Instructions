@@ -20,8 +20,7 @@ Warning: After rewriting history, you must use git push --force to update the re
 2. Revoke and Rotate the Secret 
 -------------------------------
 Even if you remove it from Git, consider the secret compromised. 
-GitHub
-GitHub
+
 Immediately revoke or disable the leaked key at the provider (e.g., AWS, Stripe, Google Cloud).
 Generate a new key and store it in environment variables or a dedicated secret manager. 
 
@@ -79,3 +78,19 @@ Force push: After cleaning the history, you must perform a force push (git push 
 Enable Secret Scanning: GitHub Secret Scanning can automatically block pushes that contain known secret formats.
 Pre-commit Hooks: Use tools like Gitleaks or TruffleHog to scan your code for secrets locally before you are even allowed to commit. 
 Cycode
+
+Remove folder from stage
+------------------------
+git restore --staged <folder | file>
+
+Change remote origin URL
+------------------------
+git remote -v
+git remote set-url origin <New Git Url>
+
+Remove secret or any change after immediate commit
+--------------------------------------------------
+Open and edit the changes from <file-1>
+git add .
+git commit --amend
+git push -u origin main
