@@ -1,0 +1,22 @@
+1. Python Virtual Environment
+=============================
+
+Open VS Code
+Open Terminal
+>python -m venv myenv
+
+Activate virtual environment
+>myenv\Scripts\Activate.bat 
+(or)
+>myenv\Scripts\Activate.ps1
+
+Deactivate
+>deactivate
+
+2. Install packages
+===================
+>pip list
+
+>pip install fastapi uvicorn
+>pip install sqlalchemy
+
