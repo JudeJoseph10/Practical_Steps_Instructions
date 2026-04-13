@@ -54,3 +54,28 @@ If you committed a file containing passwords or secrets in the past, simply dele
 Recommended Tool: Use git-filter-repo (the modern replacement for git filter-branch).
 Command: git filter-repo --path path/to/file --invert-paths
 Caution: This permanently changes your repository's history and requires a "force push" if you have already pushed to a remote server like GitHub.
+
+Secure Setup (Local Development)
+================================
+
+1. Secure Setup (Local Development)
+Create a .env file: Store your secrets in a file named .env in your project's root directory (e.g., API_KEY=your_actual_key).
+Update .gitignore: Add .env to your .gitignore file immediately so Git never tracks or uploads it.
+Load secrets in code: Use a library like dotenv (for Node.js) or python-dotenv (for Python) to load these variables into your application at runtime.
+Share a template: Commit a file named .env.example that contains the variable names but no real values, helping teammates know what they need to set up locally. 
+
+2. Pushing Code to Production
+CI/CD Secrets: If using GitHub, store sensitive data in GitHub Actions Secrets. These are encrypted and can be safely injected into your workflows without appearing in the code.
+Cloud Secret Managers: For production environments, use centralized services like AWS Secrets Manager, Azure Key Vault, or HashiCorp Vault. 
+
+3. What to do if you already committed a secret
+If a secret has already been pushed, deleting the line of code is not enough because it remains in the Git history. 
+
+Rotate the secret: Invalidate the compromised key immediately at the provider (e.g., AWS, OpenAI) and generate a new one.
+Scrub Git history: Use tools like git-filter-repo or the BFG Repo-Cleaner to remove the secret from all past commits.
+Force push: After cleaning the history, you must perform a force push (git push --force) to update the remote repository. 
+
+4. Prevention Tools
+Enable Secret Scanning: GitHub Secret Scanning can automatically block pushes that contain known secret formats.
+Pre-commit Hooks: Use tools like Gitleaks or TruffleHog to scan your code for secrets locally before you are even allowed to commit. 
+Cycode
