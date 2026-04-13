@@ -1,0 +1,3 @@
+Push Cannot contain secrets
+---------------------------
+To resolve the "Push cannot contain secrets" error, which occurs when a platform like GitHub or GitLab detects sensitive data (e.g., API keys, passwords) in your commits, follow these steps:
